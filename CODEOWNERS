@@ -1,0 +1,32 @@
+# Module ownership per spec Section 6 (Modular, parallel-track development)
+# Replace @dev-a / @dev-b / @dev-c with actual GitHub usernames once assigned.
+
+# Dev A — Auth (Wk1) -> Shopping list generation (Wk2)
+/src/lib/auth.ts                 @dev-a
+/src/models/User.ts              @dev-a
+/src/app/(auth)/                 @dev-a
+/src/app/api/auth/               @dev-a
+/src/app/api/shopping-list/      @dev-a
+/src/components/auth/            @dev-a
+/src/components/shopping-list/   @dev-a
+
+# Dev B — Canonical ingredients & recipes (Wk1) -> recipe edit/delete + ingredient creation flow (Wk2)
+/src/models/Ingredient.ts        @dev-b
+/src/models/Recipe.ts            @dev-b
+/src/app/(dashboard)/recipes/    @dev-b
+/src/app/api/ingredients/        @dev-b
+/src/app/api/recipes/            @dev-b
+/src/components/recipes/         @dev-b
+
+# Dev C — Weekly calendar (Wk1) -> checklist + polish (Wk2)
+/src/models/CalendarEntry.ts     @dev-c
+/src/app/(dashboard)/calendar/   @dev-c
+/src/app/api/calendar/           @dev-c
+/src/app/api/checklist/          @dev-c
+/src/components/calendar/        @dev-c
+/src/components/checklist/       @dev-c
+
+# Shared — requires review from at least one other dev
+/src/lib/db.ts                   @dev-a @dev-b @dev-c
+/src/lib/unitConversion.ts       @dev-a @dev-b @dev-c
+/src/models/ShoppingList.ts      @dev-a @dev-c
