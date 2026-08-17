@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef1f6;      /* cool light-gray app background */
+  --surface: #ffffff;         /* card surface */
+  --foreground: #1a2233;      /* near-black text */
+  --muted: #5b6472;           /* secondary text */
+  --border: #e2e6ed;
+
+  --brand: #14532d;           /* primary dark green (buttons, active nav) */
+  --brand-hover: #0f4023;
+  --brand-soft: #eaf3ee;      /* light green tint for icon circles, badges */
+
+  --danger-soft: #fdecec;
+  --danger: #c0392b;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
